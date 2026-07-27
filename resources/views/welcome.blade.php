@@ -79,8 +79,15 @@
         <div
             class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-300 overflow-hidden">
             <div class="relative overflow-hidden aspect-[3/4]">
-                <img src="{{ asset('assets/' . $event->poster_path) }}" alt="{{ $event->title }}"
+                @if($event->poster_path)
+                <img src="{{ asset('storage/' . $event->poster_path) }}"
+                    alt="{{ $event->title }}"
                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                @else
+                <img src="https://placehold.co/600x800"
+                    alt="{{ $event->title }}"
+                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                @endif
                 <div
                     class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
                     {{ $event->category->name }}
@@ -97,7 +104,7 @@
                 </div>
                 <div class="flex justify-between items-center pt-4 border-t">
                     <span class="text-2xl font-black text-indigo-600">Rp {{ number_format($event->price, 0, ',', '.') }}</span>
-                    <a href="{{ route('events.show', $event->id) }}"21
+                    <a href="{{ route('events.show', $event->id) }}" 
                         class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition">Lihat
                         Detail</a>
                 </div>
@@ -122,28 +129,28 @@
 
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         @forelse($partners as $partner)
-            @php
-                $logo = \Illuminate\Support\Str::startsWith($partner->logo_url, ['http://', 'https://'])
-                    ? $partner->logo_url
-                    : asset($partner->logo_url);
-            @endphp
+        @php
+        $logo = \Illuminate\Support\Str::startsWith($partner->logo_url, ['http://', 'https://'])
+        ? $partner->logo_url
+        : asset($partner->logo_url);
+        @endphp
 
-            <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col items-center justify-center gap-4">
-                <img
-                    src="{{ $logo }}"
-                    alt="Logo {{ $partner->name }}"
-                    class="h-16 w-full object-contain">
+        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col items-center justify-center gap-4">
+            <img
+                src="{{ $logo }}"
+                alt="Logo {{ $partner->name }}"
+                class="h-16 w-full object-contain">
 
-                <p class="font-bold text-slate-700 text-center">
-                    {{ $partner->name }}
-                </p>
-            </div>
+            <p class="font-bold text-slate-700 text-center">
+                {{ $partner->name }}
+            </p>
+        </div>
         @empty
-            <div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500">
-                Data partner belum tersedia.
-            </div>
+        <div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500">
+            Data partner belum tersedia.
+        </div>
         @endforelse
-        
+
     </div>
 </section>
 @endsection

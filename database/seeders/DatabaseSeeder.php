@@ -3,13 +3,16 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use App\Models\Category;
+use App\Models\Event;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
         // 1. Admin
-        \App\Models\User::create([
+        User::create([
             'name' => 'Admin Amikom',
             'email' => 'admin@amikom.ac.id',
             'password' => bcrypt('password'),
@@ -17,33 +20,33 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // 2. Categories
-        $category = \App\Models\Category::create([
+        $category = Category::create([
             'name' => 'Seminar IT',
             'slug' => 'seminar-it',
         ]);
 
-        $category2 = \App\Models\Category::firstOrCreate([
+        $category2 = Category::create([
             'name' => 'Entertainment',
             'slug' => 'entertainment',
         ]);
 
-        $category3 = \App\Models\Category::firstOrCreate([
+        $category3 = Category::create([
             'name' => 'Education',
             'slug' => 'education',
         ]);
 
-        $category4 = \App\Models\Category::firstOrCreate([
+        $category4 = Category::create([
             'name' => 'Programming',
             'slug' => 'programming',
         ]);
 
-        $category5 = \App\Models\Category::firstOrCreate([
+        $category5 = Category::create([
             'name' => 'E-sport',
             'slug' => 'e-sport',
         ]);
 
         // 3. Events
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category2->id,
             'title' => 'Jazz Night 2025',
             'description' => 'Nikmati malam yang indah dengan alunan musik jazz yang merdu.',
@@ -54,7 +57,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/concert.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category->id,
             'title' => 'Hackaton - Unleash Your Inner Developer',
             'description' => 'Ayo asah skill coding kamu dan ciptakan solusi inovatif!',
@@ -65,7 +68,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/hackathon.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category->id,
             'title' => 'AI & FUTURE TECH SUMMIT 2026',
             'description' => 'Jelajahi tren AI dan teknologi masa depan.',
@@ -76,7 +79,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/workshop.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category3->id,
             'title' => 'Workshop Data Science Dasar',
             'description' => 'Pelajari dasar-dasar data science mulai dari Python hingga visualisasi data.',
@@ -87,7 +90,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/hackathon.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category4->id,
             'title' => 'Laravel Bootcamp 2026',
             'description' => 'Pelatihan intensif membangun web app menggunakan Laravel dari nol.',
@@ -98,7 +101,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/workshop.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category5->id,
             'title' => 'Mobile Legends Tournament',
             'description' => 'Turnamen e-sport terbesar dengan hadiah jutaan rupiah.',
@@ -109,7 +112,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/MobileLegends.jpg',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category2->id,
             'title' => 'Stand Up Comedy Night',
             'description' => 'Hiburan malam dengan komika lokal dan nasional.',
@@ -120,7 +123,7 @@ class DatabaseSeeder extends Seeder
             'poster_path' => 'posters/concert.png',
         ]);
 
-        \App\Models\Event::create([
+        Event::create([
             'category_id' => $category3->id,
             'title' => 'Seminar Beasiswa Luar Negeri',
             'description' => 'Panduan lengkap mendapatkan beasiswa ke luar negeri.',

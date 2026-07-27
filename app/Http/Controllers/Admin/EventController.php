@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Event;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EventController extends Controller
 {
@@ -26,20 +27,24 @@ class EventController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'category_id' => 'required',
+            'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'date' => 'required|date',
             'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'stock' => 'required|numeric',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|numeric|min:0',
+            'poster' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        if ($request->hasFile('poster')) {
+            $data['poster_path'] = $request->file('poster')->store('posters', 'public');
+        }
 
         Event::create($data);
 
-        return redirect()
-            ->route('admin.events.index')
-            ->with('success', 'Data Event berhasil ditambahkan.');
+        return redirect()->route('admin.events.index')
+            ->with('success', 'Data event berhasil ditambahkan.');
     }
 
     public function show(Event $event)
@@ -57,28 +62,39 @@ class EventController extends Controller
     public function update(Request $request, Event $event)
     {
         $data = $request->validate([
-            'category_id' => 'required',
+            'category_id' => 'required|exists:categories,id',
             'title' => 'required|string|max:255',
             'description' => 'required|string',
             'date' => 'required|date',
             'location' => 'required|string|max:255',
-            'price' => 'required|numeric',
-            'stock' => 'required|numeric',
+            'price' => 'required|numeric|min:0',
+            'stock' => 'required|numeric|min:0',
+            'poster' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
+
+        if ($request->hasFile('poster')) {
+            if ($event->poster_path && Storage::disk('public')->exists($event->poster_path)) {
+                Storage::disk('public')->delete($event->poster_path);
+            }
+
+            $data['poster_path'] = $request->file('poster')->store('posters', 'public');
+        }
 
         $event->update($data);
 
-        return redirect()
-            ->route('admin.events.index')
-            ->with('success', 'Rincian data event berhasil diperbarui.');
+        return redirect()->route('admin.events.index')
+            ->with('success', 'Data event berhasil diperbarui.');
     }
 
     public function destroy(Event $event)
     {
+        if ($event->poster_path && Storage::disk('public')->exists($event->poster_path)) {
+            Storage::disk('public')->delete($event->poster_path);
+        }
+
         $event->delete();
 
-        return redirect()
-            ->route('admin.events.index')
-            ->with('success', 'Data event berhasil dihapus secara permanen.');
+        return redirect()->route('admin.events.index')
+            ->with('success', 'Data event dan gambar poster berhasil dihapus.');
     }
 }
